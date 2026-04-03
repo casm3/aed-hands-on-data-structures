@@ -10,28 +10,39 @@ class MyArray(Array):
         self.data: list[int] = []
 
     def append(self, value: int) -> None:
-        raise NotImplementedError
+        self.data.append(value)
 
     def get(self, index: int) -> int:
-        raise NotImplementedError
+        if 0 <= index < len(self.data):
+            return self.data[index]
+        raise IndexError("Índice fora de alcance")
 
     def set(self, index: int, value: int) -> None:
-        raise NotImplementedError
+        if 0 <= index < len(self.data):
+            self.data[index] = value
+        else:
+            raise IndexError("Índice fora de alcance")
 
     def remove(self, value: int) -> None:
-        raise NotImplementedError
+        if value in self.data:
+            self.data.remove(value)
+        else:
+            raise ValueError("Valor não encontrado")
 
     def insert(self, index: int, value: int) -> None:
-        raise NotImplementedError
+        if 0 <= index <= len(self.data):
+            self.data.insert(index, value)
+        else:
+            raise IndexError("Índice fora de alcance")
 
     def __len__(self) -> int:
-        raise NotImplementedError
+        return len(self.data)
 
     def __getitem__(self, index: int) -> int:
-        raise NotImplementedError
+        return self.get(index)
 
     def __setitem__(self, index: int, value: int) -> None:
-        raise NotImplementedError
+        self.set(index, value)
 
     def __repr__(self) -> str:
-        raise NotImplementedError
+        return str(self.data)
