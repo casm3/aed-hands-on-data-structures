@@ -2,9 +2,17 @@ from src.my_array import MyArray
 
 
 def binary_search(array: MyArray, target: int) -> int:
-    """
-    Realiza busca binária em um array ordenado.
+    inicio = 0
+    fim = len(array) - 1
+    
+    while inicio <= fim:
+        meio = (inicio + fim) // 2
 
-    Deve retornar o índice do elemento ou -1 caso não encontrado.
-    """
-    raise NotImplementedError
+        if array[meio] == target:
+            return meio
+        elif array[meio] < target:
+            inicio = meio + 1
+        elif array[meio] > target:
+            fim = meio - 1
+        
+    return -1
