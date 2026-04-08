@@ -7,4 +7,14 @@ def binary_search(array: MyArray, target: int) -> int:
 
     Deve retornar o índice do elemento ou -1 caso não encontrado.
     """
-    raise NotImplementedError
+    b = 0
+    a = len(array)-1
+    while b <= a:
+        m = (b + a) // 2
+        if array[m] == target:
+            return m
+        elif array[m] < target:
+            b = m + 1
+        else:
+            a = m - 1
+    return -1
