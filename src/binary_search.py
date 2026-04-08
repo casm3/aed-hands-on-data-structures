@@ -9,12 +9,12 @@ def binary_search(array: MyArray, target: int) -> int:
     """
     begin: int = 0
     end: int = len(array) - 1
-    while top <= end:
-        mid: int = (end + top) // 2
+    while begin <= end:
+        mid: int = (begin + end) // 2
         guess: int = array[mid]
         if guess == target:
             return mid
-        if guess > target:
+        if target > guess:
             begin = mid + 1
         else:
             end = mid - 1
