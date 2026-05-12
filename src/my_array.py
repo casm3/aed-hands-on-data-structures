@@ -1,37 +1,33 @@
-from src.array import Array
+class MyArray:
+    def __init__(self):
+        self.data = []
 
+    def append(self, value):
+        self.data.append(value)
 
-class MyArray(Array):
-    """
-    Implementação concreta do TAD Array.
-    """
+    def get(self, index):
+        return self.data[index]
 
-    def __init__(self) -> None:
-        self.data: list[int] = []
+    def set(self, index, value):
+        self.data[index] = value
 
-    def append(self, value: int) -> None:
-        raise NotImplementedError
+    def remove(self, value):
+        self.data.remove(value)
 
-    def get(self, index: int) -> int:
-        raise NotImplementedError
+    def insert(self, index, value):
+        if index < 0 or index > len(self.data):
+            raise IndexError("Índice inválido")
 
-    def set(self, index: int, value: int) -> None:
-        raise NotImplementedError
+        self.data.insert(index, value)
 
-    def remove(self, value: int) -> None:
-        raise NotImplementedError
+    def __len__(self):
+        return len(self.data)
 
-    def insert(self, index: int, value: int) -> None:
-        raise NotImplementedError
+    def __getitem__(self, index):
+        return self.data[index]
 
-    def __len__(self) -> int:
-        raise NotImplementedError
+    def __setitem__(self, index, value):
+        self.data[index] = value
 
-    def __getitem__(self, index: int) -> int:
-        raise NotImplementedError
-
-    def __setitem__(self, index: int, value: int) -> None:
-        raise NotImplementedError
-
-    def __repr__(self) -> str:
-        raise NotImplementedError
+    def __repr__(self):
+        return str(self.data)
